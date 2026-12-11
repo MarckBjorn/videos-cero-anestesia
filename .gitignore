@@ -1,0 +1,20 @@
+# Videos terminados y de origen: no van a GitHub
+*.mp4
+
+# Cachés y capturas de revisión (se regeneran solas)
+.hyperframes/
+snapshots/
+_frames/
+_snap*/
+renders/
+
+# Registros, módulos y respaldos
+*.log
+*.err
+node_modules/
+*.zip
+!/_entorno/skills.zip
+
+# Claves
+.env
+.env.*
