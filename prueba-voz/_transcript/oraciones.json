@@ -1,0 +1,32 @@
+[
+ {
+  "text": "¡Hola, hola!",
+  "start": 0.35,
+  "end": 1.158
+ },
+ {
+  "text": "¿Se escucha?",
+  "start": 1.608,
+  "end": 2.452
+ },
+ {
+  "text": "Probando, probando... uno, dos, tres.",
+  "start": 3.002,
+  "end": 5.281
+ },
+ {
+  "text": "Ya, parece que el audio está funcionando.",
+  "start": 5.881,
+  "end": 8.118
+ },
+ {
+  "text": "Esto es una prueba para Cero Anestesia.",
+  "start": 8.568,
+  "end": 10.835
+ },
+ {
+  "text": "¡Nos vemos, chao!",
+  "start": 11.335,
+  "end": 12.32
+ }
+]

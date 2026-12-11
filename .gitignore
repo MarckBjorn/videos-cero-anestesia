@@ -18,3 +18,7 @@ node_modules/
 # Claves
 .env
 .env.*
+# Bahnschrift es de Microsoft (todos los derechos reservados): no se sube a un repositorio público.
+bahnschrift.ttf
+**/bahnschrift.ttf
+node_modules
