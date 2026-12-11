@@ -22,3 +22,6 @@ node_modules/
 bahnschrift.ttf
 **/bahnschrift.ttf
 node_modules
+
+# Archivos temporales del render
+work-*/
