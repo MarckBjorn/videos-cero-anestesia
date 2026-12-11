@@ -67,7 +67,12 @@
       const outCtx = canvas.getContext("2d");
       const glCanvas = document.createElement("canvas");
       const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true });
-      renderer.setPixelRatio(1.5);
+      // Sin tarjeta gráfica (render por software, como en la nube) se usa un modo borrador: 2 muestras de
+      // motion blur y pixelRatio 1. Con tarjeta gráfica, la calidad completa del estilo (6 muestras, 1,5).
+      const glInfo = renderer.getContext().getExtension("WEBGL_debug_renderer_info");
+      const glName = glInfo ? String(renderer.getContext().getParameter(glInfo.UNMASKED_RENDERER_WEBGL)) : "";
+      const BORRADOR = /swiftshader|llvmpipe|software/i.test(glName);
+      renderer.setPixelRatio(BORRADOR ? 1 : 1.5);
       renderer.setSize(1080, 1920, false);
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -96,7 +101,7 @@
       scene.add(hemi);
       const sunLight = new THREE.DirectionalLight(0xffffff, 2.2);
       sunLight.castShadow = true;
-      sunLight.shadow.mapSize.set(2048, 2048);
+      sunLight.shadow.mapSize.set(BORRADOR ? 1024 : 2048, BORRADOR ? 1024 : 2048);
       sunLight.shadow.bias = -0.0005;
       sunLight.shadow.normalBias = 0.02;
       sunLight.shadow.radius = 6;
@@ -374,7 +379,7 @@
       }
 
       // Motion blur real: 6 muestras dentro de un obturador de 1/120 s. Nunca mezcla dos tomas.
-      const SUBS = 6, SHUTTER = 1 / 120;
+      const SUBS = BORRADOR ? 2 : 6, SHUTTER = 1 / 120;
       const grainEl = document.getElementById("w-grain");
       const grctx = grainEl.getContext("2d");
       const grImg = grctx.createImageData(540, 960);
@@ -393,7 +398,7 @@
           updateScene(tk, shot);
           renderer.render(scene, camera);
           outCtx.globalAlpha = 1 / (SUBS - k);
-          outCtx.drawImage(glCanvas, 0, 0);
+          outCtx.drawImage(glCanvas, 0, 0, canvas.width, canvas.height);
         }
         outCtx.globalAlpha = 1;
         drawGrain(t);
