@@ -25,3 +25,4 @@ node_modules
 
 # Archivos temporales del render
 work-*/
+.*.hf-transaction-*/
